@@ -1,213 +1,467 @@
 # Claude AI Agents Learning Path
 
-## Goal
+A structured roadmap for learning how to build AI agents with Claude, from beginner to advanced. This repository serves as both a learning journal and a portfolio of working agent implementations.
 
-Learn how to design and build AI agents with Claude from the ground up.
+---
 
-## Repository Structure
+# Repository Structure
 
-``` text
+```text
 claude-ai-agents-learning/
 │
-├── README.md
+├── README.md                         # Learning roadmap (this file)
+│
 ├── notes/
 │   ├── 01-llm-basics.md
 │   ├── 02-claude-api.md
 │   ├── 03-prompt-engineering.md
 │   ├── 04-tool-calling.md
 │   ├── 05-memory.md
-│   ├── 06-mcp.md
-│   └── 07-agent-frameworks.md
+│   ├── 06-model-context-protocol.md
+│   ├── 07-agent-design-patterns.md
+│   └── 08-agent-frameworks.md
+│
 ├── examples/
 │   ├── hello_claude.py
+│   ├── chat.py
 │   ├── tool_calling.py
+│   ├── calculator_agent.py
 │   ├── weather_agent.py
+│   ├── file_reader_agent.py
 │   └── research_agent.py
+│
 ├── projects/
 │   ├── project1-chatbot/
 │   ├── project2-research-agent/
-│   ├── project3-pdf-agent/
-│   └── project4-code-assistant/
+│   ├── project3-pdf-summarizer/
+│   ├── project4-email-assistant/
+│   ├── project5-meeting-assistant/
+│   └── project6-code-reviewer/
+│
 ├── prompts/
 │   ├── system_prompts.md
-│   └── useful_prompts.md
+│   ├── useful_prompts.md
+│   └── prompt_patterns.md
+│
 ├── resources/
-│   ├── papers.md
 │   ├── books.md
+│   ├── papers.md
+│   ├── blogs.md
 │   └── videos.md
-└── progress.md
+│
+├── diagrams/
+│
+├── progress.md
+│
+└── requirements.txt
 ```
 
-# Phase 1 -- AI Fundamentals (2--3 days)
+---
 
-## Objectives
+# Learning Roadmap
 
--   Understand what an LLM is.
--   Understand the difference between an LLM, chatbot, and AI agent.
--   Learn the Think → Act → Observe loop.
+## Phase 1 – Learn the Fundamentals (2–3 days)
+
+### Objective
+
+Understand what an AI agent actually is before writing any code.
+
+### Learn
+
+Before writing any code, understand the difference between:
+
+- **LLM**
+  - Answers a single question.
+
+- **Chatbot**
+  - Maintains conversation history.
+
+- **AI Agent**
+  - Has a goal.
+  - Uses tools.
+  - Makes decisions.
+  - Repeats actions until the goal is completed.
+
+Think of an agent as:
+
+```text
+Goal
+   ↓
+Think
+   ↓
+Use a Tool?
+   ↓
+Observe Result
+   ↓
+Need more work?
+   ↓
+Repeat
+```
+
+This **Think → Act → Observe** loop is the foundation of almost every modern AI agent framework.
 
 ### Deliverables
 
--   Notes on AI agents.
--   Diagram of the agent loop.
+- Notes explaining the differences between:
+  - LLMs
+  - Chatbots
+  - AI Agents
+- Diagram of the agent loop.
 
-------------------------------------------------------------------------
+---
 
-# Phase 2 -- Claude API (2--4 days)
+## Phase 2 – Learn the Claude API (2–4 days)
 
-## Learn
+**Do not build agents yet.**
 
--   Create an Anthropic account.
--   Generate an API key.
--   Send your first request.
--   Read responses.
--   Count tokens.
--   Understand model parameters.
+### Learn
 
-### Practice
-
--   Build a Hello Claude script.
--   Create a multi-turn chat.
-
-------------------------------------------------------------------------
-
-# Phase 3 -- Prompt Engineering (2 days)
-
-## Learn
-
--   Clear instructions
--   Few-shot prompting
--   Role prompting
--   JSON outputs
--   Prompt evaluation
+- Create an Anthropic account.
+- Generate an API key.
+- Make your first API request.
+- Send messages.
+- Read responses.
+- Track token usage.
+- Understand:
+  - temperature
+  - max_tokens
+  - system prompts
+  - conversation history
 
 ### Practice
 
--   Convert prompts into structured JSON.
--   Compare prompt quality.
+- Hello Claude script.
+- Multi-turn conversation.
+- JSON output.
 
-------------------------------------------------------------------------
+### Deliverables
 
-# Phase 4 -- Tool Calling (1 week)
+```
+examples/
+    hello_claude.py
+    chat.py
+```
 
-## Learn
+---
 
--   Function calling
--   Tool schemas
--   Handling tool responses
--   Multiple tools
+## Phase 3 – Learn Prompt Engineering (2 days)
 
-### Practice
+Before building agents, become comfortable writing prompts.
 
--   Calculator tool
--   Weather tool
--   Local file reader
+### Learn
 
-------------------------------------------------------------------------
-
-# Phase 5 -- First AI Agent
-
-## Build
-
-A research assistant that: 1. Receives a topic. 2. Searches for
-information. 3. Decides whether another search is needed. 4. Produces a
-final summary.
-
-------------------------------------------------------------------------
-
-# Phase 6 -- Memory
-
-## Learn
-
--   Conversation memory
--   Long-term memory
--   External storage
+- Clear instructions
+- Role prompting
+- Few-shot prompting
+- Chain-of-thought (when appropriate)
+- Structured JSON output
+- Prompt evaluation
 
 ### Practice
 
--   Remember user preferences.
--   Save and retrieve notes.
+Create prompts that:
 
-------------------------------------------------------------------------
+- Summarize text
+- Extract information
+- Generate JSON
+- Compare alternatives
 
-# Phase 7 -- Model Context Protocol (MCP)
+### Deliverables
 
-## Learn
+```
+prompts/
+    useful_prompts.md
+    system_prompts.md
+```
 
--   MCP concepts
--   MCP servers
--   Connecting Claude to external systems
+---
+
+## Phase 4 – Learn Tool Calling (1 week)
+
+This is where agents begin.
+
+An AI agent becomes useful when it can call tools such as:
+
+- Web search
+- Calculator
+- File reader
+- Weather API
+- Database
+- Python functions
+
+Start with one simple tool.
+
+Example:
+
+```text
+User:
+What's 57 × 834?
+
+↓
+
+Claude decides:
+
+Call calculator()
+
+↓
+
+Tool returns:
+47538
+
+↓
+
+Claude answers.
+```
 
 ### Practice
 
--   Connect to a local filesystem.
--   Connect to GitHub.
+Build:
 
-------------------------------------------------------------------------
+- Calculator tool
+- Weather tool
+- Local file reader
 
-# Phase 8 -- Build Real Projects
+### Deliverables
 
-Projects: 1. Research assistant 2. PDF summarizer 3. Email assistant 4.
-Meeting notes assistant 5. File organizer 6. GitHub code reviewer 7.
-Literature review assistant
+```
+examples/
+    calculator_agent.py
+    weather_agent.py
+    file_reader_agent.py
+```
 
-------------------------------------------------------------------------
+---
 
-# Phase 9 -- Agent Frameworks
+## Phase 5 – Build Your First Agent
 
-After understanding the fundamentals, learn: - LangGraph - CrewAI -
-OpenAI Agents SDK - Claude Managed Agents
+Your first project should be intentionally small.
 
-Focus on understanding what each framework automates.
+### Project
 
-------------------------------------------------------------------------
+Research Agent
+
+Input
+
+```text
+Research quantum computing.
+```
+
+Workflow
+
+```text
+Search Web
+      ↓
+Read Results
+      ↓
+Need More Information?
+      ↓
+Yes
+      ↓
+Search Again
+      ↓
+Summarize
+```
+
+This teaches the complete agent loop.
+
+### Deliverables
+
+```
+projects/
+    project2-research-agent/
+```
+
+---
+
+## Phase 6 – Add Memory
+
+Learn the different types of memory.
+
+### Learn
+
+- Conversation memory
+- Long-term memory
+- External storage
+- User preferences
+
+### Practice
+
+Build an agent that remembers:
+
+- Previous questions
+- User preferences
+- Notes stored in files
+
+---
+
+## Phase 7 – Learn Model Context Protocol (MCP)
+
+Once you understand tools, learn **Model Context Protocol (MCP).**
+
+MCP allows Claude to connect to external systems such as:
+
+- GitHub
+- Databases
+- Google Drive
+- Slack
+- Local files
+
+### Practice
+
+Connect Claude to:
+
+- Local filesystem
+- GitHub
+- SQLite
+
+### Deliverables
+
+```
+notes/
+    06-model-context-protocol.md
+```
+
+---
+
+## Phase 8 – Build Real Projects
+
+Now start building practical assistants.
+
+Recommended projects
+
+1. Research Assistant
+2. PDF Summarizer
+3. Email Assistant
+4. Meeting Notes Assistant
+5. File Organizer
+6. GitHub Code Reviewer
+7. Literature Review Assistant
+
+Each project should introduce one new capability.
+
+---
+
+## Phase 9 – Learn Agent Frameworks
+
+Only after understanding the fundamentals should you learn frameworks.
+
+Recommended order
+
+- LangGraph
+- CrewAI
+- OpenAI Agents SDK
+- Claude Managed Agents
+
+At this point you'll understand what each framework is actually automating.
+
+---
 
 # Suggested Timeline
 
-  Week   Focus
-  ------ ---------------------------------
-  1      Python (if needed) + Claude API
-  2      Prompt engineering
-  3      Tool calling
-  4      Research agent
-  5      Memory
-  6      MCP
-  7      Real-world projects
-  8      Frameworks
+| Week | Goal |
+|-------|------|
+| 1 | Python (if needed) + Claude API |
+| 2 | Prompt Engineering |
+| 3 | Tool Calling |
+| 4 | Research Agent |
+| 5 | Memory |
+| 6 | MCP |
+| 7 | Build 3–5 Real Agents |
+| 8 | Learn Agent Frameworks |
 
-------------------------------------------------------------------------
+---
 
 # Recommended Resources
 
-## Official
+## Official Documentation
 
--   Anthropic Documentation
--   Claude API Documentation
--   Claude Managed Agents Quickstart
--   Anthropic Academy
+- Anthropic Documentation
+- Claude API Documentation
+- Claude Managed Agents Quickstart
+- Anthropic Academy
+
+---
 
 ## Books
 
--   Designing Machine Learning Systems
--   Building LLM Applications for Production
+- *Designing Machine Learning Systems* — Chip Huyen
+- *Building LLM Applications for Production*
 
-## Papers
+---
 
--   ReAct
--   Toolformer
--   MRKL Systems
+## Research Papers
 
-------------------------------------------------------------------------
+- ReAct
+- Toolformer
+- MRKL Systems
+
+---
+
+## YouTube
+
+- Anthropic
+- DeepLearning.AI
+- LangChain
+
+---
 
 # Progress Checklist
 
--   [ ] Understand AI agents
--   [ ] Learn Claude API
--   [ ] Master prompt engineering
--   [ ] Build tool-calling examples
--   [ ] Build first research agent
--   [ ] Add memory
--   [ ] Learn MCP
--   [ ] Build four production-style agents
--   [ ] Learn LangGraph
--   [ ] Learn Claude Managed Agents
+## Fundamentals
+
+- [ ] Understand LLMs
+- [ ] Understand Chatbots
+- [ ] Understand AI Agents
+- [ ] Understand the Think → Act → Observe loop
+
+## Claude API
+
+- [ ] First API request
+- [ ] Multi-turn conversations
+- [ ] JSON outputs
+- [ ] System prompts
+
+## Prompt Engineering
+
+- [ ] Few-shot prompting
+- [ ] Structured outputs
+- [ ] Prompt evaluation
+
+## Tool Calling
+
+- [ ] Calculator
+- [ ] Weather
+- [ ] File reader
+
+## AI Agents
+
+- [ ] Research Agent
+- [ ] Memory
+- [ ] MCP
+
+## Projects
+
+- [ ] PDF Summarizer
+- [ ] Email Assistant
+- [ ] Meeting Assistant
+- [ ] GitHub Code Reviewer
+
+## Advanced
+
+- [ ] LangGraph
+- [ ] CrewAI
+- [ ] OpenAI Agents SDK
+- [ ] Claude Managed Agents
+
+---
+
+# Final Goal
+
+By the end of this roadmap you should be able to:
+
+- Understand how modern AI agents work.
+- Build agents from scratch using the Claude API.
+- Implement tool calling and memory.
+- Integrate external systems using MCP.
+- Build production-ready assistants.
+- Confidently use frameworks such as LangGraph, CrewAI, and Claude Managed Agents because you understand the underlying concepts rather than relying on abstraction.
